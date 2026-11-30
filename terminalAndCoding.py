@@ -300,7 +300,7 @@ def onStep():
     cursor.left = cursorPosition * textWidth + 11.4 # position based on characters typed
 
     cursor.top = app.height - 20 # position at bottom of screen
-    
+    currentLineLabel.top = app.height - 20
     for line in lines: # position all the lines
         line.top = app.height - 20 - (line.place * 15) # adjust position based on place value and window height
     
