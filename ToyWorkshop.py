@@ -107,20 +107,28 @@ def onMousePress(mouseX,mouseY):
         
     if(sendPresentButton.contains(mouseX,mouseY)): # if the send present button is clicked
         presents[-1].sent = True
+        if (setColor == wantedColor and setName == wantedName and setRibbon == wantedRibbon):
+            print('correct')
         newReqs()
         
         
     if(redButton.contains(mouseX,mouseY)): # if the red button is pressed
-       presents[-1].fill = 'red' # set the fill to red
+        global setColor
+        setColor = 'red'
+        presents[-1].fill = 'red' # set the fill to red
+       
        #presents[-1].border = 'darkRed'
        
     if(greenButton.contains(mouseX,mouseY)): # if the green button is pressed
-       presents[-1].fill = 'green' # set the fill to green
+        global setColor
+        setColor = 'green'
+        presents[-1].fill = 'green' # set the fill to green
        #presents[-1].border = 'darkGreen'
        
     if(ribbonButton.contains(mouseX,mouseY) and not lastPresentSent): # if the ribbon button was pressed and the present hasn't been sent
         presents[-1] = Group(presents[-1],addRibbon()) # add the present to a group with a ribbon and put it in the list
         presents[-1].sent = False # re-assign the sent property  - i do this a few times, it's very scuffed
+        setRibbon = True
     
     
 def onStep():
@@ -143,8 +151,10 @@ def onMouseDrag(mouseX,mouseY): # runs when the mouse is down and moving
 def onMouseRelease(mouseX,mouseY):
     global tag
     global holdingTag
+    global setName
     if (presents[-1].contains(mouseX,mouseY) and holdingTag):# if the mouse is on the present an the user is holding a tag
         message = app.getTextInput('Enter Message')# get the text for the tag
+        setName = message
         presents[-1] = Group(presents[-1],tag,Label(message,tag.centerX,tag.centerY,size = 10))# make a group with the existing present a label with the text and the tag
         presents[-1].sent = False
     else:
